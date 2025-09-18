@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Edytowanie Klienta";
+}
+
+@model Test.Models.Klient
+
+<div class="text-center" style="margin-left:auto; margin-right: auto; width:35%;">
+    <form asp-area="" asp-controller="Home" asp-action="EditClient">
+        <input type="hidden" asp-for="Id" />
+        <input type="text" asp-for="Name" class="form-control" placeholder="Last name" aria-label="Last name" required /><br />
+        <input type="text" asp-for="Surname" class="form-control" placeholder="Surname" aria-label="Surname" required /><br />
+        <input type="text" asp-for="PESEL" required class="form-control Pesel" placeholder="PESEL" aria-label="PESEL" oninput="datachange()" pattern="\d{11}" /><br />
+        <input type="number" asp-for="BirthYear" class="form-control BirthYear" placeholder="BirthYear" aria-label="BirthYear" readonly /><br />
+        <input type="number" asp-for="Gender" class="form-control Gender" placeholder="Gender" aria-label="Gender" readonly /><br />
+
+
+        <input type="submit" class="btn btn-primary" value="Send" />
+
+    </form>
+
+    <script href="..\..\wwwroot\js\site.js"></script>
+</div>
+
+

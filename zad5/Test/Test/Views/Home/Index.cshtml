@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model List<Klient>
+
+<div class="text-center"> 
+    <a type="button" class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Export" >Export CSV</a>
+    <form asp-action="Import" asp-controller="Home" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" class="btn btn-primary" accept=".csv" />
+        <button type="submit" class="btn btn-primary">Import</button>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Pesel</th>
+                <th>BirthYear</th>
+                <th>Gender</th>
+                <th></th>
+            </tr>
+
+
+        </thead>
+        <tbody>
+            @{
+                
+                foreach (var klient in Model)
+                {               
+                    <tr>
+                        <td>@klient.Id</td>
+                        <td>@klient.Name</td>
+                        <td>@klient.Surname</td>
+                        <td>@klient.PESEL</td>
+                        <td>@klient.BirthYear</td>
+                        <td>@klient.Gender</td>
+
+                            <td style="width:190px;">
+                            <a type="button" class="btn btn-warning" asp-area="" asp-controller="Home" asp-action="Edit" asp-route-id="@klient.Id">Edit</a>
+                            <a type="button" class="btn btn-danger" asp-area="" asp-controller="Home" asp-action="Delete" asp-route-id="@klient.Id">Delete</a>
+                            </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    
+    
+
+</div>
